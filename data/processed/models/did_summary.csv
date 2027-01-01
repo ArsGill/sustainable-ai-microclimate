@@ -1,0 +1,10 @@
+term,coef_c,std_err,p_value,model
+did_post_x_treated,-0.0153,0.0859,0.8583,M1_Pooled_DiD
+post_x_0_1km,0.0062,0.1243,0.96,M2_Distance_DiD
+post_x_1_3km,-0.0081,0.1519,0.9572,M2_Distance_DiD
+post_x_3_6km,-0.0441,0.1038,0.671,M2_Distance_DiD
+post_x_0_1km,0.0074,0.1254,0.9529,M3_Distance_DiD_Controls
+post_x_1_3km,-0.0084,0.1553,0.9567,M3_Distance_DiD_Controls
+post_x_3_6km,-0.0411,0.1106,0.7104,M3_Distance_DiD_Controls
+ndvi_mean,0.2352,1.0217,0.8179,M3_Distance_DiD_Controls
+ndbi_mean,-0.3784,0.7212,0.5998,M3_Distance_DiD_Controls
