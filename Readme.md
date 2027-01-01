@@ -1,6 +1,8 @@
 # Sustainable AI: Data Center Microclimate & Grid Mitigation
 **Live Dashboard:** [arslan-sustainable-ai.streamlit.app](https://arslan-sustainable-ai.streamlit.app)
-Geospatial and machine learning pipeline looking at how hyperscale AI data centers affect local Land Surface Temperature (NDVI, NDBI) and regional power grid load across four U.S. hubs (2018–2025):
+## Project Overview
+
+As hyperscale AI data centers expand, they place heavy strain on regional power grids and amplify local Land Surface Temperature (ΔLST) anomalies in surrounding communities. This project gives a solution to reduce burden on the datacenters and combines satellite remote sensing (Landsat 2018–2025) with regional grid-load telemetry (EIA-930) across four U.S. hubs:
 
 - **Northern Virginia** (PJM)
 - **Central Ohio** (PJM)
@@ -10,6 +12,37 @@ Geospatial and machine learning pipeline looking at how hyperscale AI data cente
 Combines Landsat satellite imagery and EIA-930 regional grid load data with Difference-in-Differences (DiD) regression, an `XGBRegressor` LST model (`R² = 0.9817`, `MAE = 1.589 °C`, `RMSE = 2.094 °C`), and a **Streamlit** dashboard with a **Grid-Aware Edge-Cloud Routing Simulator**.
 
 ---
+### Core Solution Idea
+Instead of sending every AI query to a power-hungry cloud data center during peak grid demand, the simulator applies **threshold-based dynamic routing**:
+- **Routine / low-complexity tasks** are routed to quantized **INT8 / INT4 edge models** locally during high grid load.
+- **High-complexity tasks** remain on cloud infrastructure ($s(x) \ge \tau$) when needed.
+- Shifting routine inference off the cloud during peak windows helps **shave peak grid demand**, **reduce data center thermal burden**, and **lower local ΔLST heat strain**.
+
+---
+
+## Current Status
+
+- Geospatial pipeline completed (Landsat 2018–2025 LST, NDVI, NDBI extraction & QA bitmask filtering)
+- Regional grid load integration completed via **EIA-930 API**
+- Difference-in-Differences (DiD) regression, `XGBRegressor`, Random Forest, and PyTorch MLP benchmarking completed
+- Interactive **Streamlit** dashboard deployed publicly on Streamlit Community Cloud
+
+---
+
+## Dataset
+
+- **Landsat 8/9 (2018–2025):** 30m surface temperature (`lst_c`), `NDVI`, `NDBI`, and `QA_PIXEL` masks across the four U.S. hyperscale data center hubs.
+- **EIA-930:** Regional hourly electricity grid load data.
+- **Note:** Raw GeoTIFFs (~4 GB) are excluded from this repository to keep it lightweight. Only processed `.parquet` and `.csv` tables required by the dashboard are stored in `data/processed/`.
+
+---
+
+## Technologies & Tools
+
+- **Languages:** Python, Jupyter Notebook
+- **Dashboard & Deployment:** Streamlit, Streamlit Community Cloud
+- **Machine Learning & Statistics:** XGBoost, Scikit-learn, PyTorch, Pandas, NumPy, Joblib, PyArrow
+- **Geospatial & Remote Sensing:** STAC / Planetary Computer, Rasterio, GeoPandas, Folium
 
 ## Dashboard Overview (`app.py`)
 1. **Interactive Map:** Esri-backed Folium web map showing the four data center hubs with concentric distance rings.
