@@ -1,0 +1,68 @@
+{
+  "model_name": "XGBRegressor",
+  "target": "lst_mean_c",
+  "features": [
+    "ndvi_mean",
+    "ndbi_mean",
+    "grid_load_mw",
+    "inner_m",
+    "outer_m",
+    "capacity_mw",
+    "sun_elevation",
+    "month",
+    "year"
+  ],
+  "n_rows": 2312,
+  "metrics": {
+    "r2": 0.9817360286005854,
+    "mae": 1.5892756229696985,
+    "rmse": 2.0942557129651487
+  },
+  "feature_ranges": {
+    "ndvi_mean": {
+      "min": 0.1283799558877945,
+      "median": 0.23116232454776764,
+      "max": 0.8923161625862122
+    },
+    "ndbi_mean": {
+      "min": -0.31573858857154846,
+      "median": -0.028230302967131138,
+      "max": 0.1545771062374115
+    },
+    "grid_load_mw": {
+      "min": 2610.5747282608695,
+      "median": 5209.762096774193,
+      "max": 5599150.15860215
+    },
+    "inner_m": {
+      "min": 0.0,
+      "median": 2000.0,
+      "max": 6000.0
+    },
+    "outer_m": {
+      "min": 1000.0,
+      "median": 4500.0,
+      "max": 12000.0
+    },
+    "capacity_mw": {
+      "min": 260.0,
+      "median": 260.0,
+      "max": 320.0
+    },
+    "sun_elevation": {
+      "min": 23.99950132,
+      "median": 51.72673725,
+      "max": 68.58272976
+    },
+    "month": {
+      "min": 1.0,
+      "median": 7.0,
+      "max": 12.0
+    },
+    "year": {
+      "min": 2019.0,
+      "median": 2023.0,
+      "max": 2025.0
+    }
+  }
+}

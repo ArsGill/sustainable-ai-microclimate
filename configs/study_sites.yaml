@@ -1,0 +1,56 @@
+aoi_radius_m: 12000.0
+max_scene_cloud_pct: 20.0
+min_aoi_valid_fraction: 0.85
+
+sites:
+  - site_id: "nova_loudoun_01"
+    region: "Northern Virginia"
+    iso_grid: "PJM"
+    name: "Ashburn / Loudoun Hyperscale Cluster"
+    lat: 39.0438
+    lon: -77.4874
+    capacity_mw: 320
+    cooling_type: "evaporative_tower"
+    baseline_water_stress: "low_medium"
+    commission_date: "2021-06-01"
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+
+  - site_id: "tx_ercot_dfw_01"
+    region: "Texas ERCOT"
+    iso_grid: "ERCOT"
+    name: "Midlothian / South DFW Compute Campus"
+    lat: 32.4824
+    lon: -96.9945
+    capacity_mw: 280
+    cooling_type: "hybrid_economizer"
+    baseline_water_stress: "high"
+    commission_date: "2022-03-15"
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+
+  - site_id: "az_mesa_01"
+    region: "Phoenix/Mesa AZ"
+    iso_grid: "WECC_SRP"
+    name: "Mesa / East Valley Desert Campus"
+    lat: 33.3062
+    lon: -111.6766
+    capacity_mw: 260
+    cooling_type: "closed_loop_dry"
+    baseline_water_stress: "extremely_high"
+    commission_date: "2022-09-01"
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+
+  - site_id: "oh_newalbany_01"
+    region: "Central Ohio"
+    iso_grid: "PJM_AEP"
+    name: "New Albany / Licking County AI Cluster"
+    lat: 40.0812
+    lon: -82.8088
+    capacity_mw: 300
+    cooling_type: "evaporative_tower"
+    baseline_water_stress: "low"
+    commission_date: "2023-02-01"
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"

@@ -1,0 +1,22 @@
+# --- Required for Streamlit Dashboard (app.py) ---
+streamlit
+pandas
+numpy
+joblib
+xgboost
+scikit-learn
+pyarrow
+
+# --- Optional: Full Pipeline (src/) Only ---
+# geopandas
+# rasterio
+# pyproj
+# planetary-computer
+# pystac-client
+# matplotlib
+# seaborn
+# folium
+# torch
+# requests
+# statsmodels
+# pyyaml
